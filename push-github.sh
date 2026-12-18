@@ -1,0 +1,111 @@
+#!/bin/sh -eu
+# Зеркалирование gear-репозиториев AfLinux на GitHub (аккаунт antioff).
+#
+# Решение Антона (18.12.2026): каждый gear-репозиторий из
+# ~/claude-desktop/git/RPM дублируется на GitHub отдельным репозиторием
+# github.com/antioff/<пакет> (второй remote с именем github, в него идут
+# все ветки и теги). Приватными делаются только те, что нельзя выкладывать
+# публично (закрытые программы вендоров, внутренний брендинг), остальные
+# публичные; список приватных ниже в PRIVATE.
+#
+# Большие файлы. GitHub не принимает файлы больше 100 МБ. Если в репозитории
+# есть файл .github-exclude (пути, по одному в строке), на GitHub уходит
+# копия истории без этих путей: отдельный клон в
+# ~/claude-desktop/git/github-filtered/<пакет>, из которого git filter-branch
+# убирает эти файлы из всех коммитов и тегов. Переписывание детерминировано
+# (те же даты и авторы), поэтому при каждом запуске получаются те же хеши;
+# пуш этой копии принудительный (+), она целиком производная от локального
+# репозитория. Сейчас так выкладывается onlyoffice-desktopeditors
+# (официальный rpm 291 МБ не выкладывается, клон с GitHub скачивает его
+# сам через fetch-sources.sh при сборке).
+#
+# Запуск:
+#   push-github.sh                 запушить все пакеты, у которых есть remote github
+#   push-github.sh ПАКЕТ...        только эти пакеты
+#   push-github.sh -c ПАКЕТ...     сначала создать репозиторий на GitHub
+#                                  (нужен gh, вход: gh auth login) и remote github
+# Вызывается сам из build-gear.sh после каждой сборки; после одного только
+# gear-create-tag без сборки запустить руками: push-github.sh ПАКЕТ.
+# Сами скрипты из этого каталога (build-gear.sh, update-alt-fork.sh,
+# push-github.sh, README.md) лежат в репозитории aflinux-gear-tools, его
+# пушит этот же скрипт (имя «.» или aflinux-gear-tools).
+
+GITDIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+OWNER="${GITHUB_OWNER:-antioff}"
+FILTERED="${FILTERED:-$HOME/claude-desktop/git/github-filtered}"
+
+# Приватные репозитории и почему (всё прочее публичное):
+#  ipmiview                   закрытая программа Supermicro (внутри ключи и шрифт вендора)
+#  afalina-storage-tools      arcconf (Microchip), isdct (Intel), sst (Solidigm): закрытые лицензии
+#  afalina-virtualbox-extras  Oracle Extension Pack под лицензией PUEL
+#  branding-aflinux           внутренний брендинг AFALINA
+PRIVATE="ipmiview afalina-storage-tools afalina-virtualbox-extras branding-aflinux"
+
+CREATE=0
+if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
+
+# каталог пакета и имя репозитория на GitHub
+pkgdir() { if [ "$1" = . ] || [ "$1" = aflinux-gear-tools ]; then echo "$GITDIR"; else echo "$GITDIR/$1"; fi; }
+ghname() { if [ "$1" = . ] || [ "$1" = aflinux-gear-tools ]; then echo aflinux-gear-tools; else echo "$1"; fi; }
+
+# создать репозиторий на GitHub (если его нет) и remote github
+create()
+{
+	d="$(pkgdir "$1")"; n="$(ghname "$1")"
+	vis=--public
+	case " $PRIVATE " in *" $n "*) vis=--private ;; esac
+	if ! gh repo view "$OWNER/$n" >/dev/null 2>&1; then
+		# описание: первая строка Summary из spec или заголовок README
+		desc="$(sed -n 's/^Summary: *//p' "$d"/*.spec 2>/dev/null | head -1)"
+		[ -n "$desc" ] || desc="$(sed -n 's/^# *//p' "$d/README.md" | head -1)"
+		gh repo create "$OWNER/$n" $vis --description "AfLinux gear: $desc"
+	fi
+	git -C "$d" remote get-url github >/dev/null 2>&1 ||
+		git -C "$d" remote add github "git@github.com:$OWNER/$n.git"
+}
+
+# запушить один репозиторий
+push()
+{
+	d="$(pkgdir "$1")"; n="$(ghname "$1")"
+	url="$(git -C "$d" remote get-url github 2>/dev/null)" || {
+		echo "push-github: $n has no remote github, skipped (push-github.sh -c $n)" >&2
+		return 0
+	}
+	if [ -f "$d/.github-exclude" ]; then
+		# копия истории без больших файлов
+		f="$FILTERED/$n"
+		if [ ! -d "$f" ]; then
+			mkdir -p "$FILTERED"
+			git clone -q --mirror "$d" "$f"
+		else
+			# вернуть все ветки и теги к исходным (перед новым переписыванием)
+			git -C "$f" fetch -q --prune --force origin '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+		fi
+		rm -rf "$f/refs/original" "$f/filter-branch"
+		paths="$(grep -v '^#' "$d/.github-exclude" | grep . | tr '\n' ' ')"
+		# убрать пути из каждого коммита; теги переписать под новые коммиты
+		FILTER_BRANCH_SQUELCH_WARNING=1 git -C "$f" filter-branch -f \
+			--index-filter "git rm -q --cached --ignore-unmatch -- $paths" \
+			--tag-name-filter cat -- --all >/dev/null
+		git -C "$f" for-each-ref --format='%(refname)' refs/original | xargs -r -n1 git -C "$f" update-ref -d
+		git -C "$f" push -q "$url" '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*' 2>&1 |
+			grep -v '^remote:' || true
+		echo "push-github: $n -> $url (without: $paths)"
+	else
+		git -C "$d" push -q github 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
+		echo "push-github: $n -> $url"
+	fi
+}
+
+if [ $# = 0 ]; then
+	# все пакеты с remote github и сами скрипты
+	set -- .
+	for d in "$GITDIR"/*/; do
+		[ -d "$d/.git" ] && set -- "$@" "$(basename "$d")"
+	done
+fi
+for p in "$@"; do
+	[ "$CREATE" = 1 ] && create "$p"
+	push "$p"
+done
