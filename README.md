@@ -53,8 +53,8 @@
 | `onlyoffice-desktopeditors` | публичный | AGPL; только упаковка, без официального rpm (291 МБ, предел GitHub 100 МБ) |
 | `aflinux-gear-tools` | публичный | этот каталог: build-gear.sh, update-alt-fork.sh, push-github.sh, README |
 | `ipmiview` | приватный | закрытая программа Supermicro (ключи и шрифт вендора внутри) |
-| `afalina-storage-tools` | приватный | arcconf, isdct, sst: закрытые лицензии Microchip, Intel, Solidigm |
-| `afalina-virtualbox-extras` | приватный | Oracle Extension Pack под PUEL |
+| `aflinux-storage-tools` | приватный | arcconf, isdct, sst: закрытые лицензии Microchip, Intel, Solidigm |
+| `virtualbox-extras` | приватный | Oracle Extension Pack под PUEL |
 | `branding-aflinux` | приватный | внутренний брендинг AFALINA |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
@@ -87,8 +87,8 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | Пакет | Что это | Обновление исходников (`./update-sources.sh`) |
 |---|---|---|
 | `ipmiview` | Supermicro IPMIView на системной Java и stunnel | из архива Supermicro, скачанного руками в ~/Загрузки (прямой ссылки нет) |
-| `afalina-storage-tools` | Intel isdct, Solidigm sst, Adaptec arcconf в /opt | из архивов в ~/Загрузки (скачиваются руками), изменения по sha256 |
-| `afalina-virtualbox-extras` | Oracle Extension Pack и Guest Additions ISO к virtualbox ветки | полностью сам: версия virtualbox в p11, скачивание, сверка SHA256SUMS |
+| `aflinux-storage-tools` | Intel isdct, Solidigm sst, Adaptec arcconf в /opt | из архивов в ~/Загрузки (скачиваются руками), изменения по sha256 |
+| `virtualbox-extras` | Oracle Extension Pack и Guest Additions ISO к virtualbox ветки | полностью сам: версия virtualbox в p11, скачивание, сверка SHA256SUMS |
 | `alterator-browser-qt6` | клон gear ALT, ветка `afalina`: патч без анимации диалогов (README-AFALINA.md) | сам: новый тег ALT (p11, `-s` sisyphus) + перенос правки |
 | `installer-alterator-pkg` | клон gear ALT, ветка `afalina`: ключ X-Alterator-RequiresAny в группах установщика (README-AFALINA.md) | сам: новый тег ALT (p11, `-s` sisyphus) + перенос правки |
 | `onlyoffice-desktopeditors` | официальный rpm ONLYOFFICE, перепакованный под ALT | полностью сам: скачивание с сайта, версия, зависимости |

@@ -36,10 +36,14 @@ FILTERED="${FILTERED:-$HOME/claude-desktop/git/github-filtered}"
 
 # Приватные репозитории и почему (всё прочее публичное):
 #  ipmiview                   закрытая программа Supermicro (внутри ключи и шрифт вендора)
-#  afalina-storage-tools      arcconf (Microchip), isdct (Intel), sst (Solidigm): закрытые лицензии
-#  afalina-virtualbox-extras  Oracle Extension Pack под лицензией PUEL
+#  aflinux-storage-tools      arcconf (Microchip), isdct (Intel), sst (Solidigm): закрытые лицензии
+#  virtualbox-extras          Oracle Extension Pack под лицензией PUEL
 #  branding-aflinux           внутренний брендинг AFALINA
-PRIVATE="ipmiview afalina-storage-tools afalina-virtualbox-extras branding-aflinux"
+#  haspd, usbhasp             драйверы ключей HASP (закрытые)
+#  1c-enterprise              платформа 1С:Предприятие (закрытая лицензия)
+#  rustdesk-server-pro        RustDesk Server Pro (коммерческая лицензия)
+#  aflinux-admin-scripts      внутренние скрипты администрирования
+PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts"
 
 CREATE=0
 if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
