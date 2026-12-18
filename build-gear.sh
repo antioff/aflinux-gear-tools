@@ -93,8 +93,9 @@ if [ -f .gear/variants ]; then
 			gear-create-tag -n "$tag" -s "$subst"
 		fi
 		echo "== $PKG: $name ($subst)"
+		# stdin от /dev/null: иначе hsh съедает остальные строки .gear/variants
 		gear -t "$tag" --hasher -- hsh --number="$HSH_NUMBER" --apt-config="$HOME/apt/apt.conf.${apt:-$BRANCH}.$ARCH" \
-			--target="$ARCH" --no-sisyphus-check "$WORK"
+			--target="$ARCH" --no-sisyphus-check "$WORK" </dev/null
 	done
 else
 	gear $GEAROPT --hasher -- hsh --number="$HSH_NUMBER" --apt-config="$APTCONF" --target="$ARCH" \
