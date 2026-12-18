@@ -35,6 +35,18 @@
 недостающие большие исходники (клон с GitHub без них). В конце сборки
 `push-github.sh <пакет>` пушит ветки и теги в remote `github`.
 
+Несколько пакетов из одного репозитория: файл `.gear/variants` (строки
+`ИМЯ ПЕРЕМЕННАЯ=ЗНАЧЕНИЕ [APT]`, specsubst). Тогда `build-gear.sh` для
+каждого варианта ставит на HEAD тег `ИМЯ-<Version>-<Release>`
+(`gear-create-tag -s`) и собирает его; APT: имя `~/apt/apt.conf.<APT>.x86_64`
+(например `p11-pgpro`: p11 + репозиторий Postgres Pro 1C 18).
+`VARIANTS="имя ..."` собирает только эти варианты. Так устроены
+`pgbalancer`, `pgraft`, `pgpool-II-postgrespro`.
+
+Номер пары пользователей hasher: `HSH_NUMBER` (по умолчанию 0, каталог
+`~/hasher_p11`; 1: `~/hasher_p11_1`). hsh всегда получает `--number`: без
+него при двух парах он выбирает пару случайно.
+
 `update-alt-fork.sh` (вызывается из `update-sources.sh` клонов gear ALT):
 вливает новый тег ALT в ветку `afalina`, переносит наши правки spec,
 ставит Release `<релиз ALT>.afalina1`, changelog, коммит и тег.
@@ -67,6 +79,9 @@
 | `aflinux-admin-scripts` | приватный | внутренние скрипты администрирования |
 | `1c-enterprise` | приватный | закрытая платформа 1С (дистрибутивы в git не хранятся) |
 | `rustdesk-server-pro` | приватный | закрытый RustDesk Server Pro (архив релиза в зеркало не идёт) |
+| `pgbalancer` | публичный | MIT; пул соединений PostgreSQL (pgElephant) |
+| `pgraft` | публичный | MIT; расширение Raft для PostgreSQL (pgElephant) |
+| `pgpool-II-postgrespro` | публичный | BSD; pgpool-II для postgresqlNN-1C и Postgres Pro 1C |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
 `PRIVATE`), по нему `push-github.sh -c` выбирает видимость при создании.
@@ -115,6 +130,9 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `rustdesk` | официальный rpm клиента RustDesk, перепакован, пока в Sisyphus старее сайта | полностью сам: релиз на сайте, сверка с Sisyphus |
 | `vcpkg` | клон gear ALT, ветка `afalina`: свежий vcpkg для p11 | сам: новый тег ALT Sisyphus |
 | `1c-enterprise` | платформа 1С:Предприятие 8 (rpm 1С перепакованы, зависимости из p11) | из архивов 1С в ~/Загрузки (скачиваются руками с releases.1c.ru), версия и зависимости сами |
+| `pgbalancer` | балансировщик/пул PostgreSQL с REST API; варианты postgresql17, postgresql18, postgresql18-1C, postgrespro-1c-18 (`.gear/variants`) | сам: тег апстрима на GitHub |
+| `pgraft` | расширение Raft для PostgreSQL (Go, vendor); те же 4 варианта | сам: тег апстрима на GitHub + go mod vendor |
+| `pgpool-II-postgrespro` | pgpool-II для postgresql17-1C, postgresql18-1C, postgrespro-1c-18 (для обычных postgresqlNN есть пакеты p11) | сам: версия на pgpool.net |
 
 
 Старые каталоги в `mkimage-profiles/afalina/` (diag-vendor, virtualbox-extras,
