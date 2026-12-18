@@ -13,9 +13,21 @@
 # Запуск: build-gear.sh ПАКЕТ [ВЕТКА]
 #   ПАКЕТ  имя каталога в ~/claude-desktop/git/RPM (например ipmiview)
 #   ВЕТКА  ветка ALT для apt.conf и каталога hasher (по умолчанию p11)
-# Переменные: COMMIT=1 собрать незакоммиченное состояние (gear --commit),
+# Переменные: HSH_NUMBER=N собрать в ~/hasher_<ветка>_N (см. ниже);
+# COMMIT=1 собрать незакоммиченное состояние (gear --commit),
 # для пробной сборки; в репозиторий кладётся только то, что собрано из тега
 # или коммита, поэтому для выкладки сначала git commit и gear-create-tag.
+#
+# Несколько вариантов из одного репозитория (specsubst). Если есть файл
+# .gear/variants, собирается каждый вариант из него: строка
+#   ИМЯ  ПЕРЕМЕННАЯ=ЗНАЧЕНИЕ  [APT]
+# например «postgresql18 pgver=postgresql18» или
+# «postgrespro-1c-18 pgver=postgrespro-1c-18 p11-pgpro» (APT: имя
+# apt.conf, ~/apt/apt.conf.<APT>.<arch>; по умолчанию ветка). Для каждого
+# варианта на HEAD ставится тег ИМЯ-<Version>-<Release> (gear-create-tag -s)
+# и собирается он. Тег с тем же именем на другом коммите: ошибка, поднимите
+# Release. VARIANTS="имя ..." собрать только эти варианты. COMMIT=1 здесь
+# не работает (specsubst берётся только из тега).
 PKG="${1:?usage: build-gear.sh PACKAGE [BRANCH]}"
 BRANCH="${2:-p11}"
 ARCH=x86_64
@@ -24,8 +36,18 @@ ARCH=x86_64
 GITDIR="$(cd "$(dirname "$0")" && pwd)"
 REPO="${REPO:-$HOME/claude-desktop/repo}"
 APTCONF="${APTCONF:-$HOME/apt/apt.conf.$BRANCH.$ARCH}"
-# рабочий каталог hasher: ~/hasher_p11 для p11
-WORK="${WORK:-$HOME/hasher_$BRANCH}"
+# Номер пары пользователей hasher (hasher-useradd --number=N): две сборки
+# одновременно идут только с разными номерами, у каждого свой каталог.
+# HSH_NUMBER=1 build-gear.sh ... собирает в ~/hasher_p11_1 с --number=1
+# (пара пользователей a_zamilov_a1/a_zamilov_b1), не мешая сборке в ~/hasher_p11.
+# Номер передаётся hsh всегда (--number=0 по умолчанию): без него при двух
+# парах hsh выбирает пару случайно и падает на chgrp, если сеанс ещё не
+# состоит в группе новой пары (до перелогина).
+HSH_NUMBER="${HSH_NUMBER:-0}"
+# рабочий каталог hasher: ~/hasher_p11 для p11 (~/hasher_p11_N для HSH_NUMBER=N)
+SUFFIX=""
+[ "$HSH_NUMBER" = 0 ] || SUFFIX="_$HSH_NUMBER"
+WORK="${WORK:-$HOME/hasher_$BRANCH$SUFFIX}"
 RPMS="$REPO/$ARCH/RPMS.aflinux"
 SRPMS="$REPO/srpm"
 
@@ -55,8 +77,29 @@ if [ -x ./fetch-sources.sh ]; then
 		*) echo "fetch-sources.sh failed ($rc)" >&2; exit 1 ;;
 	esac
 fi
-gear $GEAROPT --hasher -- hsh --apt-config="$APTCONF" --target="$ARCH" \
-	--no-sisyphus-check "$WORK"
+if [ -f .gear/variants ]; then
+	[ -z "$GEAROPT" ] || { echo "COMMIT=1 and fetch-sources.sh are not supported with .gear/variants" >&2; exit 1; }
+	VR="$(sed -n 's/^Version:[[:space:]]*//p' ./*.spec | head -1)-$(sed -n 's/^Release:[[:space:]]*//p' ./*.spec | head -1)"
+	HEAD="$(git rev-parse HEAD)"
+	grep -v '^[[:space:]]*#' .gear/variants | grep . | while read -r name subst apt; do
+		if [ -n "${VARIANTS:-}" ]; then
+			case " $VARIANTS " in *" $name "*) ;; *) continue ;; esac
+		fi
+		tag="$name-$VR"
+		if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+			[ "$(git rev-parse "$tag^{commit}")" = "$HEAD" ] ||
+				{ echo "tag $tag is on another commit: bump Release in the spec" >&2; exit 1; }
+		else
+			gear-create-tag -n "$tag" -s "$subst"
+		fi
+		echo "== $PKG: $name ($subst)"
+		gear -t "$tag" --hasher -- hsh --number="$HSH_NUMBER" --apt-config="$HOME/apt/apt.conf.${apt:-$BRANCH}.$ARCH" \
+			--target="$ARCH" --no-sisyphus-check "$WORK"
+	done
+else
+	gear $GEAROPT --hasher -- hsh --number="$HSH_NUMBER" --apt-config="$APTCONF" --target="$ARCH" \
+		--no-sisyphus-check "$WORK"
+fi
 [ -z "$FETCHED" ] || git reset -q -- $FETCHED
 
 # новые rpm и src.rpm из hasher
@@ -73,9 +116,13 @@ for f in $NEW_RPMS; do
 		[ "$(rpm -qp --qf '%{NAME}' "$old")" = "$n" ] && rm -f "$old"
 	done
 done
-for old in "$SRPMS"/"$PKG"-*.src.rpm; do
-	[ -e "$old" ] || continue
-	[ "$(rpm -qp --qf '%{NAME}' "$old")" = "$PKG" ] && rm -f "$old"
+# (по имени нового src.rpm: у вариантов .gear/variants оно не совпадает с ПАКЕТ)
+for f in $NEW_SRPM; do
+	n="$(rpm -qp --qf '%{NAME}' "$f")"
+	for old in "$SRPMS"/"$n"-*.src.rpm; do
+		[ -e "$old" ] || continue
+		[ "$(rpm -qp --qf '%{NAME}' "$old")" = "$n" ] && rm -f "$old"
+	done
 done
 # новые в репозиторий
 cp -v $NEW_RPMS "$RPMS/"
