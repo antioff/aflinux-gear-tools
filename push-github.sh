@@ -64,6 +64,30 @@ create()
 		git -C "$d" remote add github "git@github.com:$OWNER/$n.git"
 }
 
+# Пушить отдельно ветки, потом теги порциями по 50: GitHub отвергает
+# («remote rejected ... (failed)») один пуш веток вместе с сотнями тегов
+# (клоны gear ALT несут их по 100-300). Если порция не прошла, её теги
+# пушатся по одному: GitHub проверяет объекты (fsck) и отвергает битые
+# старые теги ALT, например before-main-window в alterator-browser-qt6
+# (строка tagger без даты); такие теги пропускаются с предупреждением.
+# $1 репозиторий git, $2 куда, $3 префикс «+» для принудительного пуша
+# (копия без больших файлов).
+pushrefs()
+{
+	git -C "$1" push -q "$2" "$3refs/heads/*:refs/heads/*"
+	git -C "$1" for-each-ref --format='%(refname)' refs/tags |
+		xargs -r -n 50 echo |
+		while read -r refs; do
+			specs=""
+			for r in $refs; do specs="$specs $3$r:$r"; done
+			git -C "$1" push -q "$2" $specs 2>/dev/null && continue
+			for r in $refs; do
+				git -C "$1" push -q "$2" "$3$r:$r" 2>/dev/null ||
+					echo "push-github: WARNING: GitHub rejected ${r#refs/tags/} (git fsck), skipped" >&2
+			done
+		done
+}
+
 # запушить один репозиторий
 push()
 {
@@ -89,11 +113,10 @@ push()
 			--index-filter "git rm -q --cached --ignore-unmatch -- $paths" \
 			--tag-name-filter cat -- --all >/dev/null
 		git -C "$f" for-each-ref --format='%(refname)' refs/original | xargs -r -n1 git -C "$f" update-ref -d
-		git -C "$f" push -q "$url" '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*' 2>&1 |
-			grep -v '^remote:' || true
+		pushrefs "$f" "$url" +
 		echo "push-github: $n -> $url (without: $paths)"
 	else
-		git -C "$d" push -q github 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
+		pushrefs "$d" github ""
 		echo "push-github: $n -> $url"
 	fi
 }
