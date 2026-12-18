@@ -56,6 +56,17 @@
 | `aflinux-storage-tools` | приватный | arcconf, isdct, sst: закрытые лицензии Microchip, Intel, Solidigm |
 | `virtualbox-extras` | приватный | Oracle Extension Pack под PUEL |
 | `branding-aflinux` | приватный | внутренний брендинг AFALINA |
+| `libusb_vhci` | публичный | библиотека под BSD-3-Clause |
+| `usb-vhci` | публичный | форк gear ALT под GPL: модули ядра для 6.12 и 6.18 |
+| `pgsql-1c-init` | публичный | свой скрипт под GPL |
+| `rustdesk-server` | публичный | форк gear ALT под AGPL |
+| `vcpkg` | публичный | форк gear ALT под MIT |
+| `rustdesk` | публичный | AGPL; без официального rpm (больше 100 МБ не нужен в зеркале, докачивается) |
+| `haspd` | приватный | драйвер HASP Etersoft с закрытыми бинарниками Aladdin/SafeNet |
+| `usbhasp` | приватный | эмулятор ключей защиты, лицензия не указана |
+| `aflinux-admin-scripts` | приватный | внутренние скрипты администрирования |
+| `1c-enterprise` | приватный | закрытая платформа 1С (дистрибутивы в git не хранятся) |
+| `rustdesk-server-pro` | приватный | закрытый RustDesk Server Pro (архив релиза в зеркало не идёт) |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
 `PRIVATE`), по нему `push-github.sh -c` выбирает видимость при создании.
@@ -93,6 +104,17 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `installer-alterator-pkg` | клон gear ALT, ветка `afalina`: ключ X-Alterator-RequiresAny в группах установщика (README-AFALINA.md) | сам: новый тег ALT (p11, `-s` sisyphus) + перенос правки |
 | `onlyoffice-desktopeditors` | официальный rpm ONLYOFFICE, перепакованный под ALT | полностью сам: скачивание с сайта, версия, зависимости |
 | `branding-aflinux` | брендинг AfLinux (картинки рисует `art/make-images.py`) | не нужно: исходники свои |
+| `libusb_vhci` | библиотека для модуля usb-vhci (github voregnev), патч errno | сам: последний коммит upstream, проверка патчей |
+| `usb-vhci` | клон gear ALT, ветка `afalina`: драйвер VHCI, правки под ядра 6.x, готовые модули `kernel-modules-usb-vhci-6.12/-6.18` | сам: версии ядер 6.12 и 6.18 в p11, пересборка под каждое новое ядро |
+| `usbhasp` | эмулятор USB-ключей HASP (github warlomak), служба; дампы ключей не входят | сам: последний коммит upstream |
+| `haspd` | драйвер HASP Etersoft (src.rpm Etersoft как есть) | сам: новая версия на updates.etersoft.ru |
+| `pgsql-1c-init` | первичная настройка PostgreSQL для 1С под память и диски машины | сам: новые postgresqlNN-1C в p11 (проверка руками, `-a`) |
+| `aflinux-admin-scripts` | setup-bash, server-inventory, pve-change-vmid и др. | не нужно: скрипты свои (проверка синтаксиса, Release+1) |
+| `rustdesk-server` | клон gear ALT, ветка `afalina`: свежий 1.1.16, HTTP через системный OpenSSL (README-AFALINA.md) | сам: релиз upstream, перенос на тег ALT |
+| `rustdesk-server-pro` | официальный RustDesk Server Pro (вариант -nativetls), перепакован | полностью сам: последний релиз на GitHub |
+| `rustdesk` | официальный rpm клиента RustDesk, перепакован, пока в Sisyphus старее сайта | полностью сам: релиз на сайте, сверка с Sisyphus |
+| `vcpkg` | клон gear ALT, ветка `afalina`: свежий vcpkg для p11 | сам: новый тег ALT Sisyphus |
+| `1c-enterprise` | платформа 1С:Предприятие 8 (rpm 1С перепакованы, зависимости из p11) | из архивов 1С в ~/Загрузки (скачиваются руками с releases.1c.ru), версия и зависимости сами |
 
 
 Старые каталоги в `mkimage-profiles/afalina/` (diag-vendor, virtualbox-extras,
