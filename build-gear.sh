@@ -1,17 +1,17 @@
 #!/bin/sh -eu
-# Собрать пакет из gear-репозитория в ~/claude-desktop/git/RPM/<ПАКЕТ> в
+# Собрать пакет из gear-репозитория в ~/aflinux/git/RPM/<ПАКЕТ> в
 # hasher и выложить результат в локальный репозиторий AfLinux.
 #
-# Правила Антона (18.12.2026):
+# Правила:
 #  - для каждого собираемого rpm свой git-репозиторий gear в
-#    ~/claude-desktop/git/RPM/<пакет> (стандарты ALT: .gear/rules, spec,
+#    ~/aflinux/git/RPM/<пакет> (стандарты ALT: .gear/rules, spec,
 #    %changelog, теги gear-create-tag);
 #  - пакеты собираются в hasher ~/hasher_p11;
-#  - все rpm хранятся в ~/claude-desktop/repo (x86_64/RPMS.aflinux, оттуда
-#    их берёт сборка образа), src.rpm в ~/claude-desktop/repo/srpm.
+#  - все rpm хранятся в ~/aflinux/repo (x86_64/RPMS.aflinux, оттуда
+#    их берёт сборка образа), src.rpm в ~/aflinux/repo/srpm.
 #
 # Запуск: build-gear.sh ПАКЕТ [ВЕТКА]
-#   ПАКЕТ  имя каталога в ~/claude-desktop/git/RPM (например ipmiview)
+#   ПАКЕТ  имя каталога в ~/aflinux/git/RPM (например ipmiview)
 #   ВЕТКА  ветка ALT для apt.conf и каталога hasher (по умолчанию p11)
 # Переменные: HSH_NUMBER=N собрать в ~/hasher_<ветка>_N (см. ниже);
 # COMMIT=1 собрать незакоммиченное состояние (gear --commit),
@@ -34,7 +34,7 @@ ARCH=x86_64
 
 # где лежат gear-репозитории, локальный репозиторий rpm и apt.conf ветки
 GITDIR="$(cd "$(dirname "$0")" && pwd)"
-REPO="${REPO:-$HOME/claude-desktop/repo}"
+REPO="${REPO:-$HOME/aflinux/repo}"
 APTCONF="${APTCONF:-$HOME/apt/apt.conf.$BRANCH.$ARCH}"
 # Номер пары пользователей hasher (hasher-useradd --number=N): две сборки
 # одновременно идут только с разными номерами, у каждого свой каталог.
@@ -132,7 +132,7 @@ cp -v $NEW_SRPM "$SRPMS/"
 genbasedir --bloat --topdir="$REPO" "$ARCH" aflinux
 echo "done: $PKG -> $RPMS ($(ls "$RPMS" | wc -l) rpm), $SRPMS"
 
-# Зеркало на GitHub (решение Антона 18.12.2026): после каждой сборки
+# Зеркало на GitHub: после каждой сборки
 # запушить ветки и теги в remote github, если он есть. Ошибка сети не
 # портит сборку: только предупреждение, повторить можно руками
 # push-github.sh ПАКЕТ.

@@ -1,9 +1,9 @@
 # gear-репозитории пакетов AfLinux
 
-Правила Антона (18.12.2026):
+Правила:
 
 - для каждого собираемого нами rpm свой git-репозиторий gear здесь,
-  `~/claude-desktop/git/RPM/<пакет>`, по стандартам ALT: `.gear/rules`,
+  `~/aflinux/git/RPM/<пакет>`, по стандартам ALT: `.gear/rules`,
   spec с `%changelog`, тег `<Version>-<Release>` на каждую выложенную сборку
   (`gear-create-tag`);
 - в каждом репозитории README.md с подробной инструкцией по обновлению
@@ -16,18 +16,18 @@
   в корне каждого репозитория (ключ `-c`: ещё коммит, тег, сборка и
   выкладка), а в README раздел ручного обновления;
 - сборка только в hasher `~/hasher_p11`;
-- все rpm хранятся в `~/claude-desktop/repo/x86_64/RPMS.aflinux`, src.rpm в
-  `~/claude-desktop/repo/srpm`; сборка образа берёт пакеты оттуда.
+- все rpm хранятся в `~/aflinux/repo/x86_64/RPMS.aflinux`, src.rpm в
+  `~/aflinux/repo/srpm`; сборка образа берёт пакеты оттуда.
 
 ## Общий скрипт
 
 ```bash
-~/claude-desktop/git/RPM/build-gear.sh <пакет> [ветка]
+~/aflinux/git/RPM/build-gear.sh <пакет> [ветка]
 ```
 
 Собирает закоммиченное состояние `<пакет>` через `gear --hasher` в
 `~/hasher_<ветка>` (по умолчанию p11), кладёт новые rpm и src.rpm в
-`~/claude-desktop/repo` (убирая прежние версии тех же пакетов) и
+`~/aflinux/repo` (убирая прежние версии тех же пакетов) и
 пересобирает индексы `genbasedir`. `COMMIT=1` собирает незакоммиченные
 правки (gear --commit), только для проб.
 
@@ -53,8 +53,8 @@
 
 ## Зеркало на GitHub
 
-Решение Антона (18.12.2026): каждый gear-репозиторий дублируется на GitHub
-(аккаунт antioff) отдельным репозиторием с тем же именем, remote `github`,
+Каждый gear-репозиторий дублируется на GitHub
+отдельным репозиторием с тем же именем, remote `github`,
 туда идут все ветки и теги. Приватными сделаны только те, что нельзя
 выкладывать публично; остальные публичные:
 
@@ -91,9 +91,9 @@ remote `github`; сбой сети сборку не портит, только 
 После коммита или тега без сборки и после правок в этом каталоге:
 
 ```bash
-~/claude-desktop/git/RPM/push-github.sh <пакет>   # один пакет
-~/claude-desktop/git/RPM/push-github.sh .         # aflinux-gear-tools (этот каталог)
-~/claude-desktop/git/RPM/push-github.sh           # всё
+~/aflinux/git/RPM/push-github.sh <пакет>   # один пакет
+~/aflinux/git/RPM/push-github.sh .         # aflinux-gear-tools (этот каталог)
+~/aflinux/git/RPM/push-github.sh           # всё
 ```
 
 Новый пакет: создать gear-репозиторий как обычно, при необходимости
@@ -104,7 +104,7 @@ remote `github`; сбой сети сборку не портит, только 
 
 Файлы больше 100 МБ: перечислить их в `<пакет>/.github-exclude`,
 `push-github.sh` выложит копию истории без них
-(`~/claude-desktop/git/github-filtered/<пакет>`), а `<пакет>/fetch-sources.sh`
+(`~/aflinux/git/github-filtered/<пакет>`), а `<пакет>/fetch-sources.sh`
 должен уметь скачать их по версии из spec со сверкой sha256 (пример:
 onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед сборкой.
 
@@ -143,13 +143,13 @@ browser-qt6, ipmiview, onlyoffice) содержат только README со с�
 ## Типовой цикл обновления любого пакета
 
 ```bash
-cd ~/claude-desktop/git/RPM/<пакет>
+cd ~/aflinux/git/RPM/<пакет>
 # правки spec/исходников; Release +1 (или новая Version и Release alt1)
 add_changelog -e "- что изменилось" <пакет>.spec
 git add -A
 gear-commit            # сообщение коммита из %changelog
 gear-create-tag        # тег <Version>-<Release>
-~/claude-desktop/git/RPM/build-gear.sh <пакет>
+~/aflinux/git/RPM/build-gear.sh <пакет>
 ```
 
 Первый килобайт spec должен быть только ASCII (rpmbuild ALT иначе отвечает

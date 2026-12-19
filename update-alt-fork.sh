@@ -27,7 +27,7 @@
 #  6) Release: <релиз ALT>.afalina1, в changelog запись с текстом нашей
 #     прежней записи (что именно мы меняем), коммит слияния, тег
 #     gear-create-tag;
-#  7) с -c ещё сборка и выкладка: ~/claude-desktop/git/RPM/build-gear.sh.
+#  7) с -c ещё сборка и выкладка: ~/aflinux/git/RPM/build-gear.sh.
 #
 # Запуск (обычно через ./update-sources.sh в каталоге пакета):
 #   update-alt-fork.sh -d КАТАЛОГ -b ДВОИЧНЫЙ_ПАКЕТ [-s | -t ТЕГ] [-c]
@@ -147,5 +147,5 @@ echo "updated: $BASE -> $TARGET, tag $VR"
 if [ "$COMMIT" = 1 ]; then
 	"$GITDIR/build-gear.sh" "$PKG"
 else
-	echo "next: ~/claude-desktop/git/RPM/build-gear.sh $PKG"
+	echo "next: ~/aflinux/git/RPM/build-gear.sh $PKG"
 fi
