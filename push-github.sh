@@ -43,7 +43,11 @@ FILTERED="${FILTERED:-$HOME/aflinux/git/github-filtered}"
 #  1c-enterprise              платформа 1С:Предприятие (закрытая лицензия)
 #  rustdesk-server-pro        RustDesk Server Pro (коммерческая лицензия)
 #  aflinux-admin-scripts      внутренние скрипты администрирования
-PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts"
+#  ioninja                    IO Ninja (Tibbo), лицензия запрещает распространение
+#  broadcom-sas2-tools        sas2flash, sas2ircu, прошивки Broadcom (закрытые)
+#  supermicro-tools           IPMICFG, SuperDoctor Supermicro (закрытые)
+#  mplabx                     MPLAB X IDE и IPE Microchip (закрытые)
+PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools mplabx"
 
 CREATE=0
 if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
