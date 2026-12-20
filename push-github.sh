@@ -46,10 +46,11 @@ FILTERED="${FILTERED:-$HOME/aflinux/git/github-filtered}"
 #  ioninja                    IO Ninja (Tibbo), лицензия запрещает распространение
 #  broadcom-sas2-tools        sas2flash, sas2ircu, прошивки Broadcom (закрытые)
 #  supermicro-tools           IPMICFG, SuperDoctor Supermicro (закрытые)
-#  mplabx                     MPLAB X IDE и IPE Microchip (закрытые)
 #  lycheeslicer               Lychee Slicer (Mango3D), закрытая программа
 #  claude-desktop             Claude Desktop (Anthropic), закрытая программа
-PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools mplabx lycheeslicer claude-desktop"
+#  vscode                     Visual Studio Code (лицензия Microsoft)
+#  microchip-xc8/-xc16/-xc32  компиляторы Microchip MPLAB XC (закрытые)
+PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools lycheeslicer claude-desktop vscode microchip-xc8 microchip-xc16 microchip-xc32"
 
 CREATE=0
 if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
