@@ -47,7 +47,8 @@ FILTERED="${FILTERED:-$HOME/aflinux/git/github-filtered}"
 #  broadcom-sas2-tools        sas2flash, sas2ircu, прошивки Broadcom (закрытые)
 #  supermicro-tools           IPMICFG, SuperDoctor Supermicro (закрытые)
 #  mplabx                     MPLAB X IDE и IPE Microchip (закрытые)
-PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools mplabx"
+#  lycheeslicer               Lychee Slicer (Mango3D), закрытая программа
+PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools mplabx lycheeslicer"
 
 CREATE=0
 if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
