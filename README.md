@@ -82,6 +82,7 @@
 | `pgbalancer` | публичный | MIT; пул соединений PostgreSQL (pgElephant) |
 | `pgraft` | публичный | MIT; расширение Raft для PostgreSQL (pgElephant) |
 | `pgpool-II-postgrespro` | публичный | BSD; pgpool-II для postgresqlNN-1C и Postgres Pro 1C |
+| `claude-desktop` | приватный | закрытый Claude Desktop (Anthropic); официальный .deb в зеркало не идёт |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
 `PRIVATE`), по нему `push-github.sh -c` выбирает видимость при создании.
@@ -133,6 +134,7 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `pgbalancer` | балансировщик/пул PostgreSQL с REST API; варианты postgresql17, postgresql18, postgresql18-1C, postgrespro-1c-18 (`.gear/variants`) | сам: тег апстрима на GitHub |
 | `pgraft` | расширение Raft для PostgreSQL (Go, vendor); те же 4 варианта | сам: тег апстрима на GitHub + go mod vendor |
 | `pgpool-II-postgrespro` | pgpool-II для postgresql17-1C, postgresql18-1C, postgrespro-1c-18 (для обычных postgresqlNN есть пакеты p11) | сам: версия на pgpool.net |
+| `claude-desktop` | официальный .deb Claude Desktop (Anthropic), перепакован под ALT (Epoch 100, системные Vulkan и virtiofsd) | полностью сам: подписанный apt-индекс Anthropic, сверка SHA256, зависимости |
 
 
 Старые каталоги в `mkimage-profiles/afalina/` (diag-vendor, virtualbox-extras,

@@ -48,7 +48,8 @@ FILTERED="${FILTERED:-$HOME/aflinux/git/github-filtered}"
 #  supermicro-tools           IPMICFG, SuperDoctor Supermicro (закрытые)
 #  mplabx                     MPLAB X IDE и IPE Microchip (закрытые)
 #  lycheeslicer               Lychee Slicer (Mango3D), закрытая программа
-PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools mplabx lycheeslicer"
+#  claude-desktop             Claude Desktop (Anthropic), закрытая программа
+PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools mplabx lycheeslicer claude-desktop"
 
 CREATE=0
 if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
