@@ -68,8 +68,11 @@ create()
 	case " $PRIVATE " in *" $n "*) vis=--private ;; esac
 	if ! gh repo view "$OWNER/$n" >/dev/null 2>&1; then
 		# описание: первая строка Summary из spec или заголовок README
-		desc="$(sed -n 's/^Summary: *//p' "$d"/*.spec 2>/dev/null | head -1)"
+		# spec бывает и в корне, и в .gear/; управляющие символы (\r из
+		# README upstream) GitHub в описании не принимает
+		desc="$(sed -n 's/^Summary: *//p' "$d"/*.spec "$d"/.gear/*.spec 2>/dev/null | head -1)"
 		[ -n "$desc" ] || desc="$(sed -n 's/^# *//p' "$d/README.md" | head -1)"
+		desc="$(printf '%s' "$desc" | tr -d '[:cntrl:]')"
 		gh repo create "$OWNER/$n" $vis --description "AltLinux gear: $desc"
 	fi
 	git -C "$d" remote get-url github >/dev/null 2>&1 ||
