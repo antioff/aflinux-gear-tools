@@ -1,5 +1,5 @@
 #!/bin/sh -eu
-# Зеркалирование gear-репозиториев AfLinux на GitHub.
+# Зеркалирование gear-репозиториев AltLinux на GitHub.
 #
 # Каждый gear-репозиторий из
 # ~/aflinux/git/RPM дублируется на GitHub отдельным репозиторием
@@ -62,7 +62,7 @@ create()
 		# описание: первая строка Summary из spec или заголовок README
 		desc="$(sed -n 's/^Summary: *//p' "$d"/*.spec 2>/dev/null | head -1)"
 		[ -n "$desc" ] || desc="$(sed -n 's/^# *//p' "$d/README.md" | head -1)"
-		gh repo create "$OWNER/$n" $vis --description "AfLinux gear: $desc"
+		gh repo create "$OWNER/$n" $vis --description "AltLinux gear: $desc"
 	fi
 	git -C "$d" remote get-url github >/dev/null 2>&1 ||
 		git -C "$d" remote add github "git@github.com:$OWNER/$n.git"

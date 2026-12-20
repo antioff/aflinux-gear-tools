@@ -1,4 +1,4 @@
-# gear-репозитории пакетов AfLinux
+# gear-репозитории пакетов AltLinux
 
 Правила:
 
@@ -118,7 +118,7 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `alterator-browser-qt6` | клон gear ALT, ветка `afalina`: патч без анимации диалогов (README-AFALINA.md) | сам: новый тег ALT (p11, `-s` sisyphus) + перенос правки |
 | `installer-alterator-pkg` | клон gear ALT, ветка `afalina`: ключ X-Alterator-RequiresAny в группах установщика (README-AFALINA.md) | сам: новый тег ALT (p11, `-s` sisyphus) + перенос правки |
 | `onlyoffice-desktopeditors` | официальный rpm ONLYOFFICE, перепакованный под ALT | полностью сам: скачивание с сайта, версия, зависимости |
-| `branding-aflinux` | брендинг AfLinux (картинки рисует `art/make-images.py`) | не нужно: исходники свои |
+| `branding-aflinux` | брендинг AltLinux (картинки рисует `art/make-images.py`) | не нужно: исходники свои |
 | `libusb_vhci` | библиотека для модуля usb-vhci (github voregnev), патч errno | сам: последний коммит upstream, проверка патчей |
 | `usb-vhci` | клон gear ALT, ветка `afalina`: драйвер VHCI, правки под ядра 6.x, готовые модули `kernel-modules-usb-vhci-6.12/-6.18` | сам: версии ядер 6.12 и 6.18 в p11, пересборка под каждое новое ядро |
 | `usbhasp` | эмулятор USB-ключей HASP (github warlomak), служба; дампы ключей не входят | сам: последний коммит upstream |
