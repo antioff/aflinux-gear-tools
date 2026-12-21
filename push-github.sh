@@ -53,7 +53,7 @@ FILTERED="${FILTERED:-$HOME/aflinux/git/github-filtered}"
 #  mplab-vscode               правила udev из расширения Microchip (закрытое)
 #  kingstvis, kingst-la-firmware  KingstVIS и прошивки из неё (закрытые, Kingst)
 #  1c-templates-*             шаблоны конфигураций 1С (закрытые)
-PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools lycheeslicer claude-desktop vscode microchip-xc8 microchip-xc16 microchip-xc32 mplab-vscode 1c-templates-accounting"
+PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools lycheeslicer claude-desktop vscode microchip-xc8 microchip-xc16 microchip-xc32 mplab-vscode 1c-templates-accounting kingstvis kingst-la-firmware"
 
 CREATE=0
 if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
