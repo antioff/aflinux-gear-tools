@@ -83,6 +83,10 @@
 | `pgraft` | публичный | MIT; расширение Raft для PostgreSQL (pgElephant) |
 | `pgpool-II-postgrespro` | публичный | BSD; pgpool-II для postgresqlNN-1C и Postgres Pro 1C |
 | `claude-desktop` | приватный | закрытый Claude Desktop (Anthropic); официальный .deb в зеркало не идёт |
+| `kyocera-printer-drivers` | приватный | драйверы Kyocera: лицензия запрещает публикацию; rpm Kyocera в зеркало не идёт |
+| `pantum-printer-drivers` | приватный | закрытые драйверы Pantum; rpm Pantum в зеркало не идёт |
+| `hp-printer-plugin` | приватный | закрытый плагин HP к hplip; сам плагин в зеркало не идёт |
+| `epson-printer-drivers` | публичный | свои PPD под GPL |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
 `PRIVATE`), по нему `push-github.sh -c` выбирает видимость при создании.
@@ -135,6 +139,10 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `pgraft` | расширение Raft для PostgreSQL (Go, vendor); те же 4 варианта | сам: тег апстрима на GitHub + go mod vendor |
 | `pgpool-II-postgrespro` | pgpool-II для postgresql17-1C, postgresql18-1C, postgrespro-1c-18 (для обычных postgresqlNN есть пакеты p11) | сам: версия на pgpool.net |
 | `claude-desktop` | официальный .deb Claude Desktop (Anthropic), перепакован под ALT (Epoch 100, системные Vulkan и virtiofsd) | полностью сам: подписанный apt-индекс Anthropic, сверка SHA256, зависимости |
+| `kyocera-printer-drivers` | PPD и фильтры CUPS Kyocera (ECOSYS, TASKalfa, FS), сканирование через sane-airscan | сам: новый архив на сервере Kyocera |
+| `pantum-printer-drivers` | PPD, фильтры CUPS и модули SANE Pantum (сборка производителя для ALT) | сам: поиск архива «ALT 64bit» на eu.pantum.com |
+| `hp-printer-plugin` | закрытый плагин HP; версия равна hplip в p11, пересобирать при каждом обновлении hplip | сам: версия hplip в p11, проверка подписи; если сайт HP отказывает, файл из браузера |
+| `epson-printer-drivers` | PPD матричных Epson LX-300, LX-350, LQ-300 | не нужно: исходники свои |
 
 
 Старые каталоги в `mkimage-profiles/afalina/` (diag-vendor, virtualbox-extras,
