@@ -127,7 +127,7 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `branding-aflinux` | брендинг AltLinux (картинки рисует `art/make-images.py`) | не нужно: исходники свои |
 | `libusb_vhci` | библиотека для модуля usb-vhci (github voregnev), патч errno | сам: последний коммит upstream, проверка патчей |
 | `usb-vhci` | клон gear ALT, ветка `afalina`: драйвер VHCI, правки под ядра 6.x, готовые модули `kernel-modules-usb-vhci-6.12/-6.18` | сам: версии ядер 6.12 и 6.18 в p11, пересборка под каждое новое ядро |
-| `usbhasp` | эмулятор USB-ключей HASP (github warlomak), служба; дампы ключей не входят | сам: последний коммит upstream |
+| `usbhasp` | эмулятор USB-ключей HASP (github warlomak) через USB/IP и штатный модуль vhci-hcd, служба; дампы ключей не входят. Прежний вариант на модуле usb-vhci: `usbhasp-vhci`, только ветка `vhci_version` | сам: последний коммит upstream |
 | `haspd` | драйвер HASP Etersoft (src.rpm Etersoft как есть) | сам: новая версия на updates.etersoft.ru |
 | `pgsql-1c-init` | первичная настройка PostgreSQL для 1С под память и диски машины | сам: новые postgresqlNN-1C в p11 (проверка руками, `-a`) |
 | `aflinux-admin-scripts` | setup-bash, server-inventory, pve-change-vmid и др. | не нужно: скрипты свои (проверка синтаксиса, Release+1) |
