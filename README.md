@@ -87,6 +87,7 @@
 | `pantum-printer-drivers` | приватный | закрытые драйверы Pantum; rpm Pantum в зеркало не идёт |
 | `hp-printer-plugin` | приватный | закрытый плагин HP к hplip; сам плагин в зеркало не идёт |
 | `epson-printer-drivers` | публичный | свои PPD под GPL |
+| `printer-firmware` | приватный | закрытые прошивки и программы Kyocera, HP, Pantum; официальные файлы в зеркало не идут |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
 `PRIVATE`), по нему `push-github.sh -c` выбирает видимость при создании.
@@ -143,6 +144,7 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `pantum-printer-drivers` | PPD, фильтры CUPS и модули SANE Pantum (сборка производителя для ALT) | сам: поиск архива «ALT 64bit» на eu.pantum.com |
 | `hp-printer-plugin` | закрытый плагин HP; версия равна hplip в p11, пересобирать при каждом обновлении hplip | сам: версия hplip в p11, проверка подписи; если сайт HP отказывает, файл из браузера |
 | `epson-printer-drivers` | PPD матричных Epson LX-300, LX-350, LQ-300 | не нужно: исходники свои |
+| `printer-firmware` | прошивки принтеров, утилиты для них, инструкции на русском | сам: файлы Kyocera и Pantum; новые прошивки HP и дампы вручную |
 
 
 Старые каталоги в `mkimage-profiles/afalina/` (diag-vendor, virtualbox-extras,
