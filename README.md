@@ -132,6 +132,7 @@
 | `dpich` | публичный | Apache-2.0; проверка блокировок DPI |
 | `printer-firmware` | приватный | закрытые прошивки и программы Kyocera, HP, Pantum; официальные файлы в зеркало не идут |
 | `wizardprog` | приватный | minipro под GPL, но внутри и закрытая программа WizardProg87 |
+| `xprog-box` | приватный | закрытая программа ELDB XPROG |
 | `sterh` | приватный | закрытая программа Sterh Chip Studio (Bond) |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
@@ -194,6 +195,7 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `dpich` | DPI-CH: проверка, что блокирует провайдер (DPI, DNS, «белые списки»); служба и таймер с отчётом JSON | полностью сам: новый тег upstream, `go mod vendor`, `node_modules` по package-lock.json |
 | `printer-firmware` | прошивки принтеров, утилиты для них, инструкции на русском | сам: файлы Kyocera и Pantum; новые прошивки HP и дампы вручную |
 | `wizardprog` | программа minipro под именем wizardprog, клон gear ALT, ветка `afalina`: программаторы TL866A/CS и WizardProg-87i, 0.7.4 для p11, и программа с окном WizardProg87 в Wine (README-AFALINA.md) | сам: новый тег ALT Sisyphus (`-s`) |
+| `xprog-box` | ELDB XPROG 7.5.0 для программатора XPROG-box: программа Windows в Wine, порт через ftdi_sio | `update-sources.sh -f ФАЙЛ -v ВЕРСИЯ` |
 | `sterh` | Sterh Chip Studio 6.27 для программатора Стерх ST-007: программа Windows в Wine, USB через свою обёртку на libusb | не нужно: 6.27 последняя версия |
 
 

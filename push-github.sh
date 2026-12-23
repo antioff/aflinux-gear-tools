@@ -58,8 +58,9 @@ FILTERED="${FILTERED:-$HOME/aflinux/git/github-filtered}"
 #  hp-printer-plugin          плагин HP к hplip (закрытый)
 #  printer-firmware           прошивки принтеров и программы для них (закрытые)
 #  wizardprog                 внутри программа WizardProg87 (закрытая)
+#  xprog-box                  программа ELDB XPROG (закрытая)
 #  sterh                      Sterh Chip Studio (Bond), закрытая программа
-PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools lycheeslicer claude-desktop vscode microchip-xc8 microchip-xc16 microchip-xc32 mplab-vscode 1c-templates-accounting kingstvis kingst-la-firmware kyocera-printer-drivers pantum-printer-drivers hp-printer-plugin printer-firmware wizardprog sterh"
+PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools lycheeslicer claude-desktop vscode microchip-xc8 microchip-xc16 microchip-xc32 mplab-vscode 1c-templates-accounting kingstvis kingst-la-firmware kyocera-printer-drivers pantum-printer-drivers hp-printer-plugin printer-firmware wizardprog sterh xprog-box"
 
 CREATE=0
 if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
