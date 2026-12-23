@@ -131,6 +131,7 @@
 | `ghidra` | публичный | Apache-2.0; официальный архив (570 МБ) в зеркало не идёт, докачивается |
 | `dpich` | публичный | Apache-2.0; проверка блокировок DPI |
 | `printer-firmware` | приватный | закрытые прошивки и программы Kyocera, HP, Pantum; официальные файлы в зеркало не идут |
+| `wizardprog` | публичный | форк gear ALT под GPL (программа minipro) |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
 `PRIVATE`), по нему `push-github.sh -c` выбирает видимость при создании.
@@ -191,6 +192,7 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `ghidra` | Ghidra (NSA): дизассемблер, декомпилятор, отладчик; официальная сборка на системных JDK 25 и библиотеках Java; на ISO не кладётся | полностью сам: релиз на GitHub, сверка SHA256, сравнение библиотек с p11 |
 | `dpich` | DPI-CH: проверка, что блокирует провайдер (DPI, DNS, «белые списки»); служба и таймер с отчётом JSON | полностью сам: новый тег upstream, `go mod vendor`, `node_modules` по package-lock.json |
 | `printer-firmware` | прошивки принтеров, утилиты для них, инструкции на русском | сам: файлы Kyocera и Pantum; новые прошивки HP и дампы вручную |
+| `wizardprog` | программа minipro под именем wizardprog, клон gear ALT, ветка `afalina`: программаторы TL866A/CS и WizardProg-87i, 0.7.4 для p11 (README-AFALINA.md) | сам: новый тег ALT Sisyphus (`-s`) |
 
 
 Старые каталоги в `mkimage-profiles/afalina/` (diag-vendor, virtualbox-extras,
