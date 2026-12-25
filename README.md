@@ -144,6 +144,7 @@
 | `wizardprog` | приватный | сейчас всё под GPL, но в истории (тег afalina2) закрытая программа WizardProg87 |
 | `xprog-box` | приватный | закрытая программа ELDB XPROG |
 | `sterh` | приватный | закрытая программа Sterh Chip Studio (Bond) |
+| `owen-logic` | приватный | закрытая программа ОВЕН, лицензия запрещает распространение в сборниках |
 
 Список приватных и их причины записаны и в `push-github.sh` (переменная
 `PRIVATE`), по нему `push-github.sh -c` выбирает видимость при создании.
@@ -207,6 +208,7 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `wizardprog` | программа minipro под именем wizardprog, клон gear ALT, ветка `afalina`: программаторы TL866A/CS и WizardProg-87i, 0.7.4 для p11, со своим окном `wizardprog-gui` на PyQt6 (README-AFALINA.md) | сам: новый тег ALT Sisyphus (`-s`) |
 | `xprog-box` | ELDB XPROG 7.5.0 для программатора XPROG-box: программа Windows в Wine, порт через ftdi_sio | `update-sources.sh -f ФАЙЛ -v ВЕРСИЯ` |
 | `sterh` | Sterh Chip Studio 6.27 для программатора Стерх ST-007: программа Windows в Wine, USB через свою обёртку на libusb | не нужно: 6.27 последняя версия |
+| `owen-logic` | OWEN Logic 3.4.380, среда программирования реле ОВЕН ПР: программа Windows в Wine. В образы ISO не включать (лицензия) |
 | `librecad` | клон gear ALT, ветка `afalina`: LibreCAD 2.2.1.6 из Sisyphus для p11 (README-AFALINA.md) | сам: новый тег ALT Sisyphus |
 | `freecad` | FreeCAD 26.3 из архива разработчиков (в p11 и Sisyphus 1.1.4), spec на основе ALT | полностью сам: релиз на GitHub, сверка SHA256, патчи, сравнение с Sisyphus |
 | `simulide` | клон исходников SimulIDE 1.1.0-SR2 с исправлениями, ветка `afalina`, свой spec (README-AFALINA.md) | сам: новые коммиты ветки 1.1.0 на GitHub |
