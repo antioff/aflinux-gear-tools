@@ -138,6 +138,8 @@
 | `librecad` | публичный | форк gear ALT под GPLv2 |
 | `freecad` | публичный | LGPL-2.1; архив релиза (101 МБ) в зеркало не идёт, докачивается |
 | `simulide` | публичный | форк исходников SimulIDE под AGPLv3 |
+| `epanet` | публичный | MIT; расчёт сетей труб |
+| `openmodelica` | публичный | AGPL-3.0; архивы исходников меньше 100 МБ, лежат в зеркале |
 | `printer-firmware` | приватный | закрытые прошивки и программы Kyocera, HP, Pantum; официальные файлы в зеркало не идут |
 | `wizardprog` | приватный | сейчас всё под GPL, но в истории (тег afalina2) закрытая программа WizardProg87 |
 | `xprog-box` | приватный | закрытая программа ELDB XPROG |
@@ -208,6 +210,8 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `librecad` | клон gear ALT, ветка `afalina`: LibreCAD 2.2.1.6 из Sisyphus для p11 (README-AFALINA.md) | сам: новый тег ALT Sisyphus |
 | `freecad` | FreeCAD 26.3 из архива разработчиков (в p11 и Sisyphus 1.1.4), spec на основе ALT | полностью сам: релиз на GitHub, сверка SHA256, патчи, сравнение с Sisyphus |
 | `simulide` | клон исходников SimulIDE 1.1.0-SR2 с исправлениями, ветка `afalina`, свой spec (README-AFALINA.md) | сам: новые коммиты ветки 1.1.0 на GitHub |
+| `epanet` | клон исходников EPANET 2.3.5 (OpenWaterAnalytics), ветка `afalina`, свой spec (README-AFALINA.md): программа и библиотека | сам: новый тег upstream |
+| `openmodelica` | OpenModelica 1.28.0 (Modelica, гидроудар) из архива разработчиков, свой spec на cmake и Qt 6 | полностью сам: релиз на GitHub, сверка SHA256, архивы без лишнего, крейты Rust |
 
 
 Старые каталоги в `mkimage-profiles/afalina/` (diag-vendor, virtualbox-extras,

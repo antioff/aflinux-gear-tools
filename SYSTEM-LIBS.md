@@ -31,6 +31,7 @@
 | OpenAL 1.22.2 | 1c-enterprise | 1.24.3 | проверено 25.12.2026: `audio.so` загружается, устройство открывается, тонкий клиент запускается. Нет только необязательного ALC_SOFT_system_events (сообщение о смене звукового устройства) |
 | libatomic, libopenjp2, tcmalloc, nghttp2, libpq | 1c-enterprise | копии 1С | проверено 22.12.2026, README пакета |
 | zstd, HarfBuzz | uvtools | копии .NET | проверено 22.12.2026, README пакета |
+| ZeroMQ 4.3.4, libffi, zlib, expat, minizip, Qwt 6.2.0 (Qt 6) | openmodelica | копии OpenModelica | проверено 25.12.2026: гидроудар, система отопления, окна OMEdit, OMNotebook, OMShell в чистой p11 |
 | загрузчик Vulkan | lycheeslicer, claude-desktop | libvulkan.so.1 | проверено, README пакетов |
 
 ## Свой git
@@ -55,6 +56,14 @@
 | SMESH, FastSignals | freecad | изменены | нет | Копии сильно изменены, ключа внешней библиотеки нет | по исходникам 25.12.2026 | новая версия FreeCAD |
 | WildMagic4, lru-cache | freecad | копии | нет | Ключа внешней библиотеки нет, другим пакетам не нужны | по исходникам 25.12.2026 | новая версия FreeCAD |
 | Clipper 6.4.2 (libarea) | freecad | с `use_xyz` | libpolyclipping | Системная собрана без `use_xyz`, другой ABI | по исходникам 25.12.2026 | не нужно |
+| CMinpack | openmodelica | 1.3.11, изменена | 1.3.8 | У `hybrj_` в копии добавлен аргумент `userData`, в системной его нет: модель `Modelica.Fluid.Examples.HeatingSystem` падает в `libcminpack.so.1(hybrj_)`, хотя простые модели считаются | проверено 25.12.2026: собрано и запущено | OpenModelica перешла на обычную CMinpack |
+| METIS | openmodelica | 5.1.0 | 5.1.0 | Версия та же, но расчётная библиотека на Rust собирается только со статической `libmetis.a`, в p11 есть лишь разделяемая | по исходникам 25.12.2026 | новая версия OpenModelica |
+| MUMPS | openmodelica | 5.8.1 | 5.3.5 | Нужна статическая библиотека (Ipopt внутри расчётной библиотеки). В p11 только разделяемые, собранные с OpenBLAS, а OpenModelica берёт BLAS через FlexiBLAS: в одном процессе было бы две разные BLAS | по исходникам и зависимостям пакета 25.12.2026 | новая версия OpenModelica |
+| Boehm GC | openmodelica | копия под именем `libomcgc` | 8.2.6 | Копия переименована и собрана с большой кучей (`large_config`), имя библиотеки записано в сборку моделей, ключа системной нет | по исходникам 25.12.2026 | новая версия OpenModelica |
+| SUNDIALS, FMI Library, Ipopt, lis, ColPack, ryu, Cdaskr | openmodelica | копии | нет | В p11 нет, нужны только openmodelica, внутрь его библиотек вошли статически | проверено по индексу p11 25.12.2026 | понадобятся второму пакету |
+| SuiteSparse (KLU, AMD, COLAMD, BTF) | openmodelica | 7.12.2 | 7.8.2 | SUNDIALS и библиотека на Rust берут статические файлы своей сборки, ключа системной нет | по исходникам 25.12.2026 | новая версия OpenModelica |
+| oneTBB, PRIMME, simdjson, open62541 | openmodelica | 2023.0, 3.2.3, 4.4.2, 0.2 | 2022.1, 1.1, 3.9.1, 1.4.14 | Версии сильно разные, ключа системной нет; системные PRIMME и simdjson старше, у open62541 другой API | по исходникам 25.12.2026 | новая версия OpenModelica |
+| ANTLR 3 и 4, xerces, libzip, pugixml, asio | openmodelica | копии | есть | Ключа системной нет, у ANTLR 3 копия изменена (`omantlr3`); остальные внутри OMSimulator | по исходникам 25.12.2026 | новая версия OpenModelica |
 | libdxfrw | librecad | своя ветка | 0.6.3 (2016) | LibreCAD развивает свою копию, API upstream другой | по исходникам 25.12.2026 | новая версия LibreCAD |
 | jwwlib | librecad | копия | нет | Отдельно нигде не выпускается | по исходникам 25.12.2026 | не нужно |
 | AngelScript | simulide | 2.35.1 с JIT | 2.38.0 | JIT берёт внутренние заголовки своей версии | по исходникам 25.12.2026 | новая версия SimulIDE |
