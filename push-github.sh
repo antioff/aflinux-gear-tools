@@ -67,7 +67,9 @@ if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
 
 # каталог пакета и имя репозитория на GitHub
 pkgdir() { if [ "$1" = . ] || [ "$1" = aflinux-gear-tools ]; then echo "$GITDIR"; else echo "$GITDIR/$1"; fi; }
-ghname() { if [ "$1" = . ] || [ "$1" = aflinux-gear-tools ]; then echo aflinux-gear-tools; else echo "$1"; fi; }
+ghname() { if [ "$1" = . ] || [ "$1" = aflinux-gear-tools ]; then echo aflinux-gear-tools
+	# «+» в именах GitHub не допускает: libkdtree++ -> libkdtreepp
+	else echo "$1" | sed 's/+/p/g'; fi; }
 
 # создать репозиторий на GitHub (если его нет) и remote github
 create()
