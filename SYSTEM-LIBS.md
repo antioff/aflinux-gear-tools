@@ -25,9 +25,9 @@
 
 | Библиотека | Пакет | Вместо чего | Основание, дата |
 |---|---|---|---|
-| libmongoose 7.24 | pgbalancer | встроенные mongoose.c/h | проверено 25.12.2026: REST API в чистой p11 (вариант postgresql17) |
+| libmongoose 7.24 | pgbalancer | встроенные mongoose.c/h | проверено 25.12.2026: REST API и запрос через балансировщик в p11 (варианты 17 и 18; 15 и 16 только собраны) |
 | libmodbus 3.1.10 | qmodmaster, mbpoll | изменённая 3.1.4 | проверено 25.12.2026: TCP и монитор шины в окне, RTU тестом через псевдотерминал; настоящий RS-485 нет |
-| zipios++ 0.1.5.9 | freecad | копия FreeCAD | проверено 25.12.2026: одинаковое чтение целых и обрезанных zip, отличия копии только для Windows и оформления кода |
+| zipios++ 0.1.5.9 | freecad | копия FreeCAD | проверено 25.12.2026: одинаковое чтение целых и обрезанных zip, отличия копии только для Windows и оформления кода. В `zipios++-devel` нет внутреннего `backbuffer.h`, spec берёт его из исходников FreeCAD |
 | OpenAL 1.22.2 | 1c-enterprise | 1.24.3 | проверено 25.12.2026: `audio.so` загружается, устройство открывается, тонкий клиент запускается. Нет только необязательного ALC_SOFT_system_events (сообщение о смене звукового устройства) |
 | libatomic, libopenjp2, tcmalloc, nghttp2, libpq | 1c-enterprise | копии 1С | проверено 22.12.2026, README пакета |
 | zstd, HarfBuzz | uvtools | копии .NET | проверено 22.12.2026, README пакета |
@@ -84,3 +84,33 @@
 | libkdtree++-devel | никому | freecad |
 | freecad-devel (заменён libOndselSolver-devel) | никому | никому |
 | libE57Format3, libOndselSolver1 | в p11 таких имён нет, заменять нечего | |
+
+Кому нужны библиотеки, которые мы берём из p11 или оставили встроенными (их
+пакеты в p11 мы не заменяем):
+
+| Библиотека p11 | Для работы | Для сборки |
+|---|---|---|
+| libClipper2 | libmanifold3, libpdf4qtlibcore1 | blender, manifold, pdf4qt |
+| python3-module-pycxx-devel | никому | pysvn |
+| zipios++ | enigma | |
+| libmodbus5 | libzbxmodbus, linuxcnc, mbpoll, modbus-utils, octave-instrument-control | |
+| libcef156 | jetbrains-jcef | |
+| libpolyclipping | CuraEngine, fritzing, librepcb, openorienteering-mapper, openscad, pynest2d, pyUvula | |
+
+## Проверка dist-upgrade
+
+25.12.2026, тестовая p11 (hasher) с пакетами freecad 1.1.4, freecad-devel,
+libkdtree++-devel 0.7.0, zipios++, enigma, pdf4qt, libmanifold3, libClipper2-devel,
+libzbxmodbus, modbus-utils, libmongoose-devel, libcef156, 1c-enterprise alt3.
+Подключены наши новые пакеты, выполнен настоящий `apt-get dist-upgrade`:
+
+- обновлены freecad, libkdtree++-devel, 1c-enterprise; `freecad-devel` заменён на
+  `libOndselSolver-devel`; больше ничего не удалено;
+- неудовлетворённых зависимостей нет (`rpm -Va`);
+- запускаются pdf4qt, enigma, тонкий клиент 1С, freecad.
+
+`apt-get -s dist-upgrade` при установленном `freecad-devel` пишет `Conf Broken
+libOndselSolver-devel`. Это только симуляция, настоящее обновление проходит.
+
+Не ставились blender, linuxcnc и остальные программы из таблицы выше: их
+библиотеки не меняются.
