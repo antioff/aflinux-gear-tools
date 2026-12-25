@@ -61,7 +61,8 @@ FILTERED="${FILTERED:-$HOME/aflinux/git/github-filtered}"
 #  xprog-box                  программа ELDB XPROG (закрытая)
 #  sterh                      Sterh Chip Studio (Bond), закрытая программа
 #  owen-logic                 OWEN Logic (ОВЕН), лицензия запрещает распространять в составе сборников
-PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools lycheeslicer claude-desktop vscode microchip-xc8 microchip-xc16 microchip-xc32 mplab-vscode 1c-templates-accounting kingstvis kingst-la-firmware kyocera-printer-drivers pantum-printer-drivers hp-printer-plugin printer-firmware wizardprog sterh xprog-box owen-logic"
+#  owen_conf-docs             документы ОВЕН (PDF), разрешения распространять нет; не зеркалировать
+PRIVATE="ipmiview aflinux-storage-tools virtualbox-extras branding-aflinux haspd usbhasp 1c-enterprise rustdesk-server-pro aflinux-admin-scripts ioninja broadcom-sas2-tools supermicro-tools lycheeslicer claude-desktop vscode microchip-xc8 microchip-xc16 microchip-xc32 mplab-vscode 1c-templates-accounting kingstvis kingst-la-firmware kyocera-printer-drivers pantum-printer-drivers hp-printer-plugin printer-firmware wizardprog sterh xprog-box owen-logic owen_conf-docs"
 
 CREATE=0
 if [ "${1:-}" = -c ]; then CREATE=1; shift; fi
