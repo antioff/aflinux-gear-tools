@@ -139,6 +139,7 @@
 | `freecad` | публичный | LGPL-2.1; архив релиза (101 МБ) в зеркало не идёт, докачивается |
 | `simulide` | публичный | форк исходников SimulIDE под AGPLv3 |
 | `epanet` | публичный | MIT; расчёт сетей труб |
+| `acronis-extract` | публичный | MIT; окно для архивов Acronis над untib, файлов Acronis внутри нет |
 | `openmodelica` | публичный | AGPL-3.0; архивы исходников меньше 100 МБ, лежат в зеркале |
 | `printer-firmware` | приватный | закрытые прошивки и программы Kyocera, HP, Pantum; официальные файлы в зеркало не идут |
 | `wizardprog` | приватный | сейчас всё под GPL, но в истории (тег afalina2) закрытая программа WizardProg87 |
@@ -203,6 +204,7 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `hp-printer-plugin` | закрытый плагин HP; версия равна hplip в p11, пересобирать при каждом обновлении hplip | сам: версия hplip в p11, проверка подписи; если сайт HP отказывает, файл из браузера |
 | `epson-printer-drivers` | PPD матричных Epson LX-300, LX-350, LQ-300 | не нужно: исходники свои |
 | `ghidra` | Ghidra (NSA): дизассемблер, декомпилятор, отладчик; официальная сборка на системных JDK 25 и библиотеках Java; на ISO не кладётся | полностью сам: релиз на GitHub, сверка SHA256, сравнение библиотек с p11 |
+| `acronis-extract` | окно для архивов Acronis (.tib, .tibx): просмотр и извлечение файлов, основа untib | сам: новый выпуск untib, `go mod vendor` |
 | `dpich` | DPI-CH: проверка, что блокирует провайдер (DPI, DNS, «белые списки»); служба и таймер с отчётом JSON | полностью сам: новый тег upstream, `go mod vendor`, `node_modules` по package-lock.json |
 | `printer-firmware` | прошивки принтеров, утилиты для них, инструкции на русском | сам: файлы Kyocera и Pantum; новые прошивки HP и дампы вручную |
 | `wizardprog` | программа minipro под именем wizardprog, клон gear ALT, ветка `afalina`: программаторы TL866A/CS и WizardProg-87i, 0.7.4 для p11, со своим окном `wizardprog-gui` на PyQt6 (README-AFALINA.md) | сам: новый тег ALT Sisyphus (`-s`) |
