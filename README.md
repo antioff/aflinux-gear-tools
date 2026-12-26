@@ -32,6 +32,10 @@
      `hsh-install`) и запустить программу. Зависимость по пути на
      библиотеку (`/usr/lib64/libX.so.N`) apt p11 может не разрешить: нужны имена
      пакетов, а путь убирает `%filter_from_requires`;
+- имена команд: программа с окном запускается командой с именем пакета
+  (`wizardprog`), её консольная версия командой с окончанием `-cli`
+  (`wizardprog-cli`). Имя, которое дали авторы (`minipro`, `freecadcmd`),
+  остаётся рядом ссылкой, если на него опираются чужие скрипты и описания;
 - обновление исходников по возможности автоматически: `./update-sources.sh`
   в корне каждого репозитория (ключ `-c`: ещё коммит, тег, сборка и
   выкладка), а в README раздел ручного обновления;
@@ -143,7 +147,7 @@
 | `openmodelica` | публичный | AGPL-3.0; архивы исходников меньше 100 МБ, лежат в зеркале |
 | `printer-firmware` | приватный | закрытые прошивки и программы Kyocera, HP, Pantum; официальные файлы в зеркало не идут |
 | `wizardprog` | приватный | сейчас всё под GPL, но в истории (тег afalina2) закрытая программа WizardProg87 |
-| `xprog-box` | приватный | закрытая программа ELDB XPROG |
+| `xprog-box` | ELDB XPROG 5.5.5 для программатора XPROG-box: программа Windows в Wine, порт через ftdi_sio | заморожен (решение Антона 2026-12-26): не проверять и не обновлять, только вручную или по его команде |
 | `sterh` | приватный | закрытая программа Sterh Chip Studio (Bond) |
 | `owen-logic` | приватный | закрытая программа ОВЕН, лицензия запрещает распространение в сборниках |
 
@@ -207,8 +211,8 @@ onlyoffice-desktopeditors); `build-gear.sh` вызывает его перед �
 | `acronis` | образы дисков: снять в .tib, записать, копировать диск на диск, спасти через ddrescue, сделать машину VirtualBox, достать файлы из .tib и .tibx | сам: новый выпуск untib, `go mod vendor`; пакет для p8 i586 собирает `build-p8.sh` в репозитории пакета |
 | `dpich` | DPI-CH: проверка, что блокирует провайдер (DPI, DNS, «белые списки»); служба и таймер с отчётом JSON | полностью сам: новый тег upstream, `go mod vendor`, `node_modules` по package-lock.json |
 | `printer-firmware` | прошивки принтеров, утилиты для них, инструкции на русском | сам: файлы Kyocera и Pantum; новые прошивки HP и дампы вручную |
-| `wizardprog` | программа minipro под именем wizardprog, клон gear ALT, ветка `afalina`: программаторы TL866A/CS и WizardProg-87i, 0.7.4 для p11, со своим окном `wizardprog-gui` на PyQt6 (README-AFALINA.md) | сам: новый тег ALT Sisyphus (`-s`) |
-| `xprog-box` | ELDB XPROG 7.5.0 для программатора XPROG-box: программа Windows в Wine, порт через ftdi_sio | `update-sources.sh -f ФАЙЛ -v ВЕРСИЯ` |
+| `wizardprog` | программа minipro (пакет wizardprog), клон gear ALT, ветка `afalina`: программаторы TL866A/CS и WizardProg-87i, 0.7.4 для p11, со своим окном `wizardprog` на PyQt6, консольная команда `wizardprog-cli` (README-AFALINA.md) | сам: новый тег ALT Sisyphus (`-s`) |
+| `xprog-box` | ELDB XPROG 5.5.5 для программатора XPROG-box: программа Windows в Wine, порт через ftdi_sio | заморожен (решение Антона 2026-12-26): не проверять и не обновлять, только вручную или по его команде |
 | `sterh` | Sterh Chip Studio 6.27 для программатора Стерх ST-007: программа Windows в Wine, USB через свою обёртку на libusb | не нужно: 6.27 последняя версия |
 | `owen-logic` | OWEN Logic 3.4.380, среда программирования реле ОВЕН ПР: программа Windows в Wine. В образы ISO не включать (лицензия) |
 | `librecad` | клон gear ALT, ветка `afalina`: LibreCAD 2.2.1.6 из Sisyphus для p11 (README-AFALINA.md) | сам: новый тег ALT Sisyphus |
